@@ -39,4 +39,14 @@ https://mirimgo.github.io/portfolio/
 
 ## 스크린샷
 
-(배포 후 추가 예정)
+### 데스크톱
+
+![데스크톱 화면](images/screenshot-desktop.png)
+
+### 모바일
+
+![모바일 화면](images/screenshot-mobile.png)
+
+### 다크 모드
+
+![다크 모드 화면](images/screenshot-dark.png)
