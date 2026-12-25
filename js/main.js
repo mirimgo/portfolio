@@ -1,3 +1,10 @@
+// ========== 이벤트 연결 방식 (왜 addEventListener를 썼나요?) ==========
+// - HTML에 onclick="..."을 쓰면 구조(HTML)와 동작(JS)이 한 파일에 섞여요.
+//   addEventListener를 쓰면 HTML은 내용만, 동작은 이 파일에서만 관리해서 역할이 나뉘어요.
+// - 동작을 고치거나 찾을 때 이 파일 한 곳만 보면 돼서 유지보수가 쉬워요.
+// - 같은 요소의 같은 이벤트에 여러 함수를 연결할 수 있고, 필요하면 removeEventListener로 뗄 수도 있어요.
+// - 인라인 속성(onclick, style)을 쓰지 않는 것이 이 프로젝트의 규칙이에요.
+
 // ========== 0. 준비: 요소 가져오기와 기준값 ==========
 const root = document.documentElement; // <html> 태그
 root.classList.add('js'); // CSS에게 "JS가 켜졌어요"라고 알려줘요 (스크롤 애니메이션용)
@@ -196,7 +203,12 @@ const fetchProjects = async () => {
   }
 };
 
-// 다시 시도 버튼은 나중에 생기므로, 항상 있는 부모에 이벤트를 걸어 둬요
+// 이벤트 위임: "다시 시도" 버튼은 에러가 났을 때 JS가 나중에 만들어 넣는 버튼이라서
+// 페이지를 처음 읽을 때는 아직 없어요. 그래서 버튼에 직접 연결하지 않고
+// 처음부터 있는 부모(projectsStatus)에 addEventListener를 한 번만 걸어 두고,
+// 클릭된 대상이 retry-btn일 때만 실행해요.
+// 이렇게 하면 화면이 다시 그려져 버튼이 새로 만들어져도 이벤트를 다시 연결할 필요가 없고,
+// HTML에 onclick을 쓰지 않아도 돼서 동작을 이 파일 한 곳에서 관리할 수 있어요.
 projectsStatus.addEventListener('click', (event) => {
   if (event.target.classList.contains('retry-btn')) {
     fetchProjects();
